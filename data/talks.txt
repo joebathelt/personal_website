@@ -1,0 +1,22 @@
+# Talks and posters. One per line: year | type | title | event and place
+# Newest first. Lines starting with # are ignored. Run scripts/build.py (or wait for the weekly update) to publish changes.
+2022 | Symposium chair | Network Methods in Developmental Cognitive Neuroscience | Flux Society, Paris
+2022 | Talk | Make your data shine | Dutch Neuropsychology Society (NVN), Nijmegen
+2021 | Talk | Characterising heterogeneity in neurodevelopmental disorders | Flux annual conference
+2019 | Talk | Heterogeneity in neurodevelopmental disorders | University of Amsterdam
+2018 | Talk | Subtyping executive function-related problems in struggling learners | International Mind, Brain, and Education Society (IMBES), Los Angeles
+2018 | Talk | Two sides of the same coin: Using structural connectomics to investigate the overlap between maths and reading problems | IMBES, Los Angeles
+2018 | Talk | Subtyping executive function-related problems in children | Executive Functions Masterclass with Prof Adele Diamond, Cambridge
+2018 | Poster | Data-driven subtypes of executive function-related behavioural difficulties in children | EARLI Neuroscience and Education meeting, London
+2018 | Poster | Data-driven brain types and their cognitive consequences | Vereniging Nederlandse Ontwikkelingspsychologie, Wageningen
+2018 | Poster | Remapping the cognitive and neural profiles of children who struggle at school | Flux satellite meeting "Big data, little brains", Chapel Hill
+2018 | Talk and poster | Data-driven brain types and their cognitive consequences | Cognitive Neuroscience Society Annual Meeting, Boston
+2018 | Talk | Data-driven brain types and their cognitive consequences | Cambridge Neuroscience Meeting, Cambridge
+2017 | Talk | Data-driven subtyping of executive function difficulties in childhood | International Conference for Cognitive Neuroscience, Amsterdam
+2017 | Talk and poster | The role of the structural connectome in literacy and numeracy development in children | Cognitive Neuroscience Society Annual Meeting, San Francisco
+2016 | Poster | Global and local connectivity differences converge with gene expression in a single-gene disorder | Organization for Human Brain Mapping, Geneva
+2015 | Poster | Structural brain development in a single gene disorder associated with language impairment | Cambridge Neuroscience Symposium
+2014 | Poster | Is there an association between reduced cortico-spinal tract integrity and severe visual impairment in childhood neural development? | Paediatric Neuropsychology Symposium, London
+2013 | Poster | Focal attention, executive and social vulnerabilities in children with visual impairment | European Academy of Childhood Disability, Newcastle
+2013 | Poster | Functional brain network organisation of children between 2 and 5 years derived from reconstructed activity of cortical sources of high-density EEG recordings | Organization for Human Brain Mapping, Seattle
+2013 | Poster | Hearing one's own name increases functional connection strength between areas of the Human Mirror Neuron System | British Neuroscience Association, London

@@ -1,0 +1,9 @@
+# Current teaching. One per line: course | level | role | since
+# Lines starting with # are ignored. Run scripts/build.py (or wait for the weekly update) to publish changes.
+BOLD fMRI | Research master | Coordinator | 2023
+Clinical Psychology & Neuropsychology | BSc, year 1 | Co-coordinator | 2024
+Clinical Neuropsychology for Psychobiology | BSc | Co-coordinator | 2023
+Mind-Reading: Introduction to Neuroimaging | BSc | Coordinator | 2025
+Cognitive Psychology | BSc | Coordinator | 2025
+The Empathic Brain | BSc, Amsterdam University College | Co-teacher | 2025
+Scientific Writing and Presenting | Research master | Guest lecture on data visualisation | 2024

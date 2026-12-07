@@ -1,0 +1,42 @@
+name: Update publications
+
+# Runs every Monday morning, and on demand from the Actions tab.
+# Pulls new papers from the public ORCID record, rebuilds the lists and commits any change.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "data/**"
+      - "scripts/build.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-publications
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Update from ORCID and rebuild pages
+        run: python3 scripts/build.py --fetch
+      - name: Commit changes
+        run: |
+          if git diff --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data publications.html index.html cv.html
+          git commit -m "Update publication list from ORCID"
+          git push
