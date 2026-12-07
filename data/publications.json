@@ -3,17 +3,17 @@
   "authors": "Bathelt, J., Dijk, C., & Otten, M.",
   "year": 2026,
   "title": "Loneliness in the Brain: Distinguishing Between Hypersensitivity and Hyperalertness",
-  "venue": "Center for Open Science",
+  "venue": "OSF Preprints",
   "details": "",
   "doi": "10.31219/osf.io/j5v9b_v4",
   "type": "preprint",
   "source": "orcid"
  },
  {
-  "authors": "Couto  de Jesus, G., Bakker, B. N., Schumacher, G., & Bathelt, J.",
+  "authors": "Couto de Jesus, G., Bakker, B. N., Schumacher, G., & Bathelt, J.",
   "year": 2026,
   "title": "The Temporal Sequence of Party Leader Incongruence: a data-driven ERP study",
-  "venue": "Center for Open Science",
+  "venue": "PsyArXiv",
   "details": "",
   "doi": "10.31234/osf.io/2b8qg_v1",
   "type": "preprint",
@@ -33,7 +33,7 @@
   "authors": "Papagavriel, K., & Bathelt, J.",
   "year": 2025,
   "title": "“Even in a classroom full of people I’m just feeling lonely”: Exploring the experience of loneliness among autistic children and adolescents",
-  "venue": "Center for Open Science",
+  "venue": "PsyArXiv",
   "details": "",
   "doi": "10.31234/osf.io/789nj_v2",
   "type": "preprint",
@@ -53,7 +53,7 @@
   "authors": "Papagavriel, K., & Bathelt, J.",
   "year": 2025,
   "title": "A Systematic Review of Loneliness Prevalence and Risk Factors in Autistic Children and Adolescents",
-  "venue": "Center for Open Science",
+  "venue": "PsyArXiv",
   "details": "",
   "doi": "10.31234/osf.io/m7jw4_v1",
   "type": "preprint",
@@ -83,11 +83,12 @@
   "authors": "Pascalidis, J., & Bathelt, J.",
   "year": 2023,
   "title": "The “central” importance of loneliness in mental health: A factor analytic and network psychometric study",
-  "venue": "Center for Open Science",
+  "venue": "PsyArXiv",
   "details": "",
   "doi": "10.31234/osf.io/pxmdv",
   "type": "preprint",
-  "source": "orcid"
+  "source": "orcid",
+  "hidden": true
  },
  {
   "authors": "Mareva, S., Akarca, D., The CALM Team, & Holmes, J.",
@@ -133,7 +134,7 @@
   "authors": "Bathelt, J., Caan, M., & Geurts, H.",
   "year": 2020,
   "title": "More similarities than differences between ADHD and ASD in functional brain connectivity",
-  "venue": "Center for Open Science",
+  "venue": "PsyArXiv",
   "details": "",
   "doi": "10.31234/osf.io/4tfmn",
   "type": "preprint",
@@ -177,7 +178,8 @@
   "details": "21(5)",
   "doi": "10.1111/desc.12733",
   "type": "article",
-  "source": "orcid"
+  "source": "orcid",
+  "hidden": true
  },
  {
   "authors": "Fuhrmann, D., Simpson-Kent, I. L., Bathelt, J., the CALM team, & Kievit, R. A.",
@@ -187,7 +189,8 @@
   "details": "",
   "doi": "10.1101/435719",
   "type": "preprint",
-  "source": "orcid"
+  "source": "orcid",
+  "hidden": true
  },
  {
   "authors": "Bathelt, J., Holmes, J., the CALM team, & Astle, D. E.",
@@ -197,7 +200,8 @@
   "details": "",
   "doi": "10.1101/158949",
   "type": "preprint",
-  "source": "orcid"
+  "source": "orcid",
+  "hidden": true
  },
  {
   "authors": "Bathelt, J., Johnson, A., Zhang, M., the CALM team, & Astle, D. E.",
@@ -217,7 +221,8 @@
   "details": "",
   "doi": "10.1101/069617",
   "type": "preprint",
-  "source": "orcid"
+  "source": "orcid",
+  "hidden": true
  },
  {
   "authors": "",
@@ -227,7 +232,8 @@
   "details": "",
   "doi": null,
   "source": "orcid",
-  "type": "article"
+  "type": "article",
+  "hidden": true
  },
  {
   "authors": "Bathelt, J., Mitsea, D., & Geurts, H. M.",

@@ -56,12 +56,19 @@ def initials(given):
     return " ".join(p[0] + "." for p in parts if p)
 
 
+# Preprint servers by DOI prefix (Crossref only names the host, e.g. "Center for Open Science").
+PREPRINT_SERVERS = {"10.31234/": "PsyArXiv", "10.31219/": "OSF Preprints", "10.1101/": "bioRxiv"}
+# Journal extras that ORCID lists as works but that are not papers.
+NOT_PAPERS = re.compile(r"^(back |front |inside )?cover( image)?\b", re.I)
+
+
 def crossref_entry(doi):
     msg = get_json("https://api.crossref.org/works/" + urllib.parse.quote(doi))["message"]
     names = []
     for a in msg.get("author", []):
         if "family" in a:
-            names.append(f"{a['family']}, {initials(a.get('given', ''))}".strip().rstrip(","))
+            family = " ".join(a["family"].split())
+            names.append(f"{family}, {initials(a.get('given', ''))}".strip().rstrip(","))
         elif "name" in a:
             names.append(a["name"])
     if len(names) > 1:
@@ -83,6 +90,9 @@ def crossref_entry(doi):
     title = " ".join((msg.get("title") or [""])[0].split())
     venue = (msg.get("container-title") or [""])[0]
     kind = "preprint" if msg.get("type") == "posted-content" else "article"
+    for prefix, server in PREPRINT_SERVERS.items():
+        if kind == "preprint" and doi.startswith(prefix):
+            venue = server
     if kind == "preprint" and not venue:
         venue = (msg.get("institution") or [{}])[0].get("name", "") or msg.get("publisher", "")
     return {"authors": authors, "year": year, "title": title, "venue": venue,
@@ -136,7 +146,7 @@ def fetch(pubs):
             entry = {"authors": "", "year": w["year"], "title": w["title"], "venue": w["venue"],
                      "details": "", "doi": w["doi"], "source": "orcid",
                      "type": "preprint" if w["type"] == "preprint" else "article"}
-        if not entry.get("year"):
+        if not entry.get("year") or NOT_PAPERS.match(entry["title"]):
             continue
         added.append(entry)
         known_dois.add(entry.get("doi"))
@@ -268,7 +278,8 @@ def main():
     extra = json.loads(EXTRA.read_text(encoding="utf-8")) if EXTRA.exists() else []
     # A preprint listed by hand drops out once the published version is in the list.
     pub_titles = {title_key(p["title"]) for p in pubs}
-    shown = pubs + [p for p in extra if title_key(p["title"]) not in pub_titles]
+    # Entries marked "hidden" stay in the data file (so the weekly sync won't re-add them) but are not shown.
+    shown = [p for p in pubs if not p.get("hidden")] + [p for p in extra if title_key(p["title"]) not in pub_titles]
     replace_region(ROOT / "publications.html", "PUBLICATIONS", render_all(shown))
     replace_region(ROOT / "index.html", "LATEST", render_latest(shown))
     replace_region(ROOT / "cv.html", "TEACHING", render_teaching())
