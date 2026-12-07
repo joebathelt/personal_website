@@ -204,19 +204,46 @@ def sorted_pubs(pubs):
     return [p for _, p in sorted(enumerate(pubs), key=lambda ip: (-ip[1]["year"], ip[0]))]
 
 
+TYPE_LABELS = {"article": "Journal article", "preprint": "Preprint", "chapter": "Book chapter"}
+ICONS = {
+    # simple line icons, 24x24
+    "article": '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 11h5M10 14h5M10 17h3"/>',
+    "preprint": '<path d="M7 3h7l4 4v14H7z" stroke-dasharray="3 2"/><path d="M14 3v4h4"/><path d="M10 12h5M10 15h5"/>',
+    "chapter": '<path d="M3 5.5C5.5 4.5 9 4.5 12 6.5c3-2 6.5-2 9-1V19c-2.5-1-6-1-9 1-3-2-6.5-2-9-1z"/><path d="M12 6.5V20"/>',
+}
+
+
+def render_row(p):
+    kind = p.get("type") if p.get("type") in TYPE_LABELS else "article"
+    url = pub_url(p)
+    title = esc(p["title"])
+    title_html = f'<a href="{esc(url)}">{title}</a>' if url else title
+    parts = []
+    if p.get("authors"):
+        parts.append(fmt_authors(p["authors"]))
+    parts.append(f"“{title_html}”")
+    if p.get("venue"):
+        parts.append(f"<i>{esc(p['venue'])}</i>")
+    if p.get("details"):
+        parts.append(esc(p["details"]))
+    cite = ", ".join(parts) + "."
+    badge = ""
+    if p.get("doi"):
+        badge = (f'<span class="__dimensions_badge_embed__" data-doi="{esc(p["doi"])}" '
+                 'data-style="small_circle" data-legend="never" data-hide-zero-citations="true"></span>')
+    return (f'    <li class="pub-row">\n'
+            f'      <svg class="pub-icon" viewBox="0 0 24 24" aria-hidden="true">{ICONS[kind]}</svg>\n'
+            f'      <span class="pub-type">{TYPE_LABELS[kind]}</span>\n'
+            f'      <span class="pub-year">{p["year"]}</span>\n'
+            f'      <p class="pub-cite">{cite}</p>\n'
+            f'      <span class="pub-badge">{badge}</span>\n'
+            f'    </li>')
+
+
 def render_all(pubs):
-    out, year = [], None
-    for p in sorted_pubs(pubs):
-        if p["year"] != year:
-            if year is not None:
-                out.append("    </ul>\n  </section>")
-            year = p["year"]
-            out.append(f'  <section class="year-group" id="y{year}" aria-labelledby="h{year}">\n'
-                       f'    <h2 id="h{year}">{year}</h2>\n    <ul class="pubs">')
-        out.append(render_pub(p, show_year=False))  # the year is already the group heading
-    if year is not None:
-        out.append("    </ul>\n  </section>")
-    return "\n".join(out)
+    rows = "\n".join(render_row(p) for p in sorted_pubs(pubs))
+    return (f'<ul class="pub-table">\n{rows}\n</ul>\n'
+            '<script async src="https://badge.dimensions.ai/badge.js" charset="utf-8"></script>')
 
 
 def render_latest(pubs):
