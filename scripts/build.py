@@ -176,7 +176,7 @@ def pub_url(p):
     return p.get("url")
 
 
-def render_pub(p, li_indent="      "):
+def render_pub(p, li_indent="      ", show_year=True):
     url = pub_url(p)
     title = esc(p["title"])
     title_html = f'<a class="pub-title" href="{esc(url)}">{title}</a>' if url else f'<span class="pub-title">{title}</span>'
@@ -191,7 +191,7 @@ def render_pub(p, li_indent="      "):
     tag = ' <span class="pub-tag">Preprint</span>' if p.get("type") == "preprint" else ""
     i = li_indent
     return (f'{i}<li class="pub">\n'
-            f'{i}  <p class="pub-year">{p["year"]}</p>\n'
+            + (f'{i}  <p class="pub-year">{p["year"]}</p>\n' if show_year else "") +
             f'{i}  <div class="pub-body">\n'
             f'{i}    {title_html}{tag}\n'
             f'{i}    <p class="pub-meta">{" · ".join(meta)}</p>\n'
@@ -213,7 +213,7 @@ def render_all(pubs):
             year = p["year"]
             out.append(f'  <section class="year-group" id="y{year}" aria-labelledby="h{year}">\n'
                        f'    <h2 id="h{year}">{year}</h2>\n    <ul class="pubs">')
-        out.append(render_pub(p))
+        out.append(render_pub(p, show_year=False))  # the year is already the group heading
     if year is not None:
         out.append("    </ul>\n  </section>")
     return "\n".join(out)
