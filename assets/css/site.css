@@ -91,7 +91,7 @@ p { margin: 0; }
 a.pub-title:hover { color: var(--link); text-decoration: underline; }
 .pub-meta { font-size: 14px; color: var(--ink-3); }
 .pub-meta b { color: var(--ink); font-weight: 600; }
-.pub-tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--soft); font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.pub-tag { display: inline-block; align-self: flex-start; padding: 1px 8px; border-radius: 999px; background: var(--soft); font-size: 12px; font-weight: 600; color: var(--ink-2); }
 .year-group h2 { font-size: 28px; padding: 32px 0 12px; }
 
 /* Research page */
