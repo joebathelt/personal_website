@@ -232,7 +232,7 @@ def render_row(p):
         badge = (f'<span class="__dimensions_badge_embed__" data-doi="{esc(p["doi"])}" '
                  'data-style="small_circle" data-legend="never" data-hide-zero-citations="true"></span>')
     return (f'    <li class="pub-row">\n'
-            f'      <svg class="pub-icon" viewBox="0 0 24 24" aria-hidden="true">{ICONS[kind]}</svg>\n'
+            f'      <svg class="pub-icon" width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">{ICONS[kind]}</svg>\n'
             f'      <span class="pub-type">{TYPE_LABELS[kind]}</span>\n'
             f'      <span class="pub-year">{p["year"]}</span>\n'
             f'      <p class="pub-cite">{cite}</p>\n'
